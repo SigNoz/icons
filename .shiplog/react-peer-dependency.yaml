@@ -1,0 +1,4 @@
+change_type: fix
+component: package
+note: "`react` 18 or later is now a peer dependency, so each app in a monorepo gets icons that use its own React."
+subtext: Before, the icons did not load in a Yarn PnP workspace, and could crash in a workspace with two React versions.
