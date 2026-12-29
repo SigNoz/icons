@@ -1,0 +1,4 @@
+change_type: improvement
+component: package
+note: Updated the build dependencies. The published icons do not change.
+prs: ["#63"]
