@@ -16474,15 +16474,15 @@
   "precheck": "pnpm run lint",
   "build": "vite build",
   "svgr": "rimraf lib/icons/*.tsx && svgr --no-prettier --typescript --replace-attr-values '#1D1D1D=currentColor' --template ./svgr-template.cjs --index-template ./index-template.cjs -d lib/icons -- assets",
-  "postsvgr": "pnpm run lint:fix",
-  "lint": "biome check .",
-  "lint:fix": "biome check --write .",
-  "fmt": "biome format .",
+  "postsvgr": "pnpm run lint:fix && pnpm run format",
+  "lint": "oxlint --deny-warnings",
+  "lint:fix": "oxlint --fix --deny-warnings",
+  "fmt": "oxfmt --check",
   "publint": "publint",
   "type-check": "tsc --noEmit",
   "commitlint": "commitlint --edit",
-  "format": "biome format --write .",
-  "format:check": "biome format .",
+  "format": "oxfmt",
+  "format:check": "oxfmt --check",
   "changeset": "changeset",
   "version": "changeset version",
   "release": "pnpm run build && changeset publish",
@@ -16493,7 +16493,6 @@
  },
  "license": "MIT",
  "devDependencies": {
-  "@biomejs/biome": "2.4.15",
   "@changesets/cli": "3.2.0",
   "@commitlint/cli": "21.3.0",
   "@commitlint/config-conventional": "21.3.0",
@@ -16509,6 +16508,8 @@
   "glob": "15.0.15",
   "husky": "8.0.3",
   "lint-staged": "17.7.1",
+  "oxfmt": "0.84.0",
+  "oxlint": "1.99.0",
   "publint": "0.3.21",
   "react": "18.3.1",
   "react-dom": "18.3.1",
@@ -16519,8 +16520,12 @@
   "vite-plugin-dts": "5.1.2"
  },
  "lint-staged": {
-  "*.{js,jsx,ts,tsx,json,jsonc}": [
-   "biome check --write"
+  "*.{js,jsx,ts,tsx,cjs}": [
+   "oxlint --fix --deny-warnings --no-error-on-unmatched-pattern",
+   "oxfmt --no-error-on-unmatched-pattern"
+  ],
+  "*.{json,jsonc}": [
+   "oxfmt --no-error-on-unmatched-pattern"
   ]
  },
  "pnpm": {
