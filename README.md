@@ -33,7 +33,7 @@
    ```
    Open **Icons → Gallery**, search for your icon name, resize, and copy the usage snippet.
 
-5. **Commit and open a PR** — `release-please` handles versioning and the changelog automatically. No manual README edits are needed when adding icons.
+5. **Commit and open a PR** — add a changelog entry in `.shiplog/` for the new icon, as [RELEASE.md](./RELEASE.md#changelog-entries) explains. No manual README edits are needed when adding icons.
 
 ---
 
@@ -85,22 +85,7 @@ Then open **Icons → Gallery**: search, resize, toggle light/dark, and click an
 
 ## Publish
 
-This repo uses [Changesets](https://github.com/changesets/changesets) for versioning and publishing.
-
-1. **Create a changeset** (after your changes are committed):
-   ```bash
-   pnpm run changeset
-   ```
-   Choose the version bump (patch/minor/major) and add a short summary. This creates a file under `.changeset/`.
-
-2. **Version and publish** (usually on `main` after merging):
-   ```bash
-   pnpm run version   # Updates package.json and CHANGELOG from changesets
-   pnpm run release   # Builds then publishes to the registry (e.g. npm)
-   ```
-   Or run the steps manually: `pnpm run build && pnpm changeset publish`.
-
-Publish access is configured in `.changeset/config.json` (e.g. `restricted` for scoped packages).
+A PR that users can see adds a changelog entry in `.shiplog/`, and merging the release PR publishes the package to npm. [RELEASE.md](./RELEASE.md) explains how to add an entry and how to release.
 
 ---
 

@@ -1,0 +1,12 @@
+# shiplog configuration. Each other .yaml file in this folder is one changelog entry.
+repo: SigNoz/icons
+
+# Before 1.0, a feature gives a patch and a breaking change gives a minor.
+pre_1_feature_bump: patch
+
+# What an entry can name: the icons themselves, the props they share (size, color, strokeWidth),
+# or the package (exports, types, build).
+components:
+  - icons
+  - props
+  - package

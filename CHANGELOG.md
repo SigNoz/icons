@@ -1,5 +1,7 @@
 # Changelog
 
+<!-- next version -->
+
 ## [0.4.3](https://github.com/SigNoz/icons/compare/v0.4.2...v0.4.3) (2026-05-15)
 
 

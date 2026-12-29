@@ -16483,17 +16483,20 @@
   "commitlint": "commitlint --edit",
   "format": "oxfmt",
   "format:check": "oxfmt --check",
-  "changeset": "changeset",
-  "version": "changeset version",
-  "release": "pnpm run build && changeset publish",
   "storybook": "storybook dev -p 6006",
   "build-storybook": "storybook build",
   "update:browserslist": "pnpm dlx update-browserslist-db@latest",
   "chromatic": "npx chromatic"
  },
  "license": "MIT",
+ "repository": {
+  "type": "git",
+  "url": "git+https://github.com/SigNoz/icons.git"
+ },
+ "publishConfig": {
+  "access": "public"
+ },
  "devDependencies": {
-  "@changesets/cli": "3.2.0",
   "@commitlint/cli": "21.3.0",
   "@commitlint/config-conventional": "21.3.0",
   "@storybook/addon-a11y": "10.6.11",
