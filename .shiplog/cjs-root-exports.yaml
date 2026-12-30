@@ -1,0 +1,5 @@
+change_type: fix
+component: package
+note: "`require('@signozhq/icons')` now returns the icons. Before, every named export was `undefined`."
+subtext: Imports with `import`, and per-icon paths such as `@signozhq/icons/Hop`, already worked.
+prs: ["#67"]

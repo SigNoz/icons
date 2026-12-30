@@ -1,0 +1,4 @@
+change_type: improvement
+component: package
+note: Updated Storybook, which shows the icon gallery. The published icons do not change.
+prs: ["#65"]

@@ -1,0 +1,4 @@
+change_type: improvement
+component: package
+note: Pull requests to this repo now run the lint and format checks.
+prs: ["#61"]
