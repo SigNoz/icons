@@ -11,6 +11,14 @@ const config: StorybookConfig = {
   check: false,
   reactDocgen: false,
  },
+ // Storybook loads vite.config.ts, whose dts plugin writes to dist/types. With the aliases of
+ // Storybook, those files import React from a path that only exists in this checkout.
+ viteFinal: (viteConfig) => ({
+  ...viteConfig,
+  plugins: viteConfig.plugins
+   ?.flat()
+   .filter((plugin) => !(plugin && 'name' in plugin && plugin.name === 'unplugin-dts')),
+ }),
 };
 
 export default config;

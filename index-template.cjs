@@ -1,6 +1,5 @@
 const path = require('node:path');
 const { writeFileSync, readFileSync } = require('node:fs');
-const { execSync } = require('node:child_process');
 
 function indexTemplate(fileEntries) {
  const entries = Array.isArray(fileEntries) ? fileEntries : [];
@@ -46,7 +45,6 @@ function indexTemplate(fileEntries) {
  const packageJsonObject = JSON.parse(packageJson);
  packageJsonObject.exports = packageExports;
  writeFileSync('package.json', JSON.stringify(packageJsonObject, null, 2));
- execSync('npm run lint:fix -- package.json');
 
  const exportLines = filePaths.map((filePath) => {
   const basename = path.basename(filePath, path.extname(filePath));

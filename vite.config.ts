@@ -5,7 +5,7 @@ import { glob } from 'glob';
 import { defineConfig } from 'vite';
 import dts from 'vite-plugin-dts';
 
-const iconFiles = glob.sync('lib/icons/**/*.tsx', { cwd: __dirname });
+const iconFiles = glob.sync('lib/icons/**/*.tsx', { cwd: import.meta.dirname });
 
 export default defineConfig({
  plugins: [
@@ -14,7 +14,7 @@ export default defineConfig({
    tsconfigPath: './tsconfig.json',
    entryRoot: 'lib',
    // create two type folders, one for esm and cjs
-   outDir: ['dist/types/esm', 'dist/types/cjs'],
+   outDirs: ['dist/types/esm', 'dist/types/cjs'],
    // modify type files after they have been written
    afterBuild: async () => {
     // Fetch all .d.ts files recursively from the dist/types/cjs directory
@@ -68,7 +68,7 @@ export default defineConfig({
    external: ['react', 'react/jsx-runtime'],
    output: {
     preserveModules: true,
-    preserveModulesRoot: path.resolve(__dirname),
+    preserveModulesRoot: path.resolve(import.meta.dirname),
     globals: {},
    },
   },

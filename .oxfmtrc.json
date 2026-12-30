@@ -1,0 +1,25 @@
+{
+ "$schema": "./node_modules/oxfmt/configuration_schema.json",
+ "useTabs": false,
+ "tabWidth": 1,
+ "printWidth": 100,
+ "singleQuote": true,
+ "jsxSingleQuote": false,
+ "semi": true,
+ "trailingComma": "all",
+ "sortImports": {
+  "newlinesBetween": false
+ },
+ "sortPackageJson": false,
+ "ignorePatterns": [
+  "assets",
+  "dist",
+  "storybook-static",
+  ".primus",
+  "**/*.html",
+  "**/*.md",
+  "**/*.mdx",
+  "**/*.yaml",
+  "**/*.yml"
+ ]
+}
